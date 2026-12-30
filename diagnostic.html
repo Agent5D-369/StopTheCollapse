@@ -267,6 +267,8 @@
       .save-actions{flex-direction:column;align-items:center;}
     }
   </style>
+<meta name="referrer" content="no-referrer">
+<style>.stc-legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.55em;margin:16px auto 8px;padding:0 12px;font-size:14px;line-height:1.7;color:#C0C0D0}.stc-legal-links a{color:#EDE8DC!important;text-decoration:underline;text-underline-offset:3px}.stc-legal-links a:focus-visible,.stc-subscribe-link:focus-visible{outline:2px solid #EDE8DC;outline-offset:4px}.stc-subscribe-link{display:block;background:#C89B3C;color:#07080E!important;text-decoration:none;font:700 15px/1.4 Syne,sans-serif;text-align:center;padding:14px 18px;border-radius:8px}.stc-subscribe-note{font-size:13px;line-height:1.5;color:#C0C0D0;margin:8px 0;text-align:center}</style>
 </head>
 <body>
 <div class="cosmos"></div>
@@ -289,8 +291,9 @@
         <span class="intro-meta-item">7 Questions</span>
         <span class="intro-meta-item">4 Minutes</span>
         <span class="intro-meta-item">No signup required</span>
-        <span class="intro-meta-item">Shareable results</span>
+        <span class="intro-meta-item">Private results · share the diagnostic</span>
       </div>
+      <p style="color:var(--silver);font-size:14px;line-height:1.7;margin:12px 0;">Your answers stay in this page. Nothing is submitted to Rick. Share links open a fresh diagnostic, not your scores. <a href="/privacy.html" style="color:var(--gold);text-decoration:underline;">Privacy notice</a>.</p>
       <button class="btn-primary" onclick="startQuiz()">
         Name My Pattern
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -343,7 +346,8 @@
   <footer class="footer">
     <p><strong>Stopping the Collapse</strong> &middot; Rick Broider (Omja Brhad) &middot; <a href="https://stopthecollapse.com">StopTheCollapse.com</a></p>
     <p style="margin-top:4px;">From <em>Bridging Earth &amp; Kanaria: Stopping the Collapse</em></p>
-  </footer>
+  <p class="stc-legal-links"><a href="/privacy.html">Privacy &amp; cookies</a> · <a href="/terms.html">Website &amp; purchase terms</a> · <a href="/privacy.html#data-requests">Data requests</a></p>
+</footer>
 </div>
 
 <script>
@@ -723,12 +727,7 @@ function showResults() {
   const tier = TIERS.find(t => total <= t.max) || TIERS[TIERS.length - 1];
   const isDoorA = doorScore.a >= doorScore.b;
 
-  // Encode results in URL
-  const params = new URLSearchParams();
-  ids.forEach(id => params.set(id, scores[id] || 0));
-  params.set('primary', primary.id);
-  window.history.replaceState({}, '', window.location.pathname + '?' + params.toString());
-
+  // Keep diagnostic scores in memory, never in the URL.
   // Score bars
   let barsHTML = '';
   ranked.forEach(r => {
@@ -803,11 +802,11 @@ function showResults() {
       </div>`;
 
   // Share URLs - co-diagnosis framing, not promotion (per Diagnostic Share Loop canon)
-  const shareURL = window.location.href;
-  const shareTextRaw = 'I ran the Stopping the Collapse diagnostic. Primary pattern: ' + pat.code + ' ' + pat.name + '. Score ' + total + '/14.\n\nWhich pattern is most active in what you\'re building? stopthecollapse.com/diagnostic';
-  const tweetURL = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent('Just ran the Collapse Diagnostic.\n\nMy primary pattern: ' + pat.code + ' - ' + pat.name + ' (score ' + total + '/14).\n\nWhich one is yours? @rickbroider stopthecollapse.com/diagnostic');
-  const fbURL = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://stopthecollapse.com/diagnostic') + '&quote=' + encodeURIComponent('My primary collapse pattern is ' + pat.code + ': ' + pat.name + '. Which one is most active in your project? stopthecollapse.com/diagnostic');
-  const igText = encodeURIComponent('Just ran the Collapse Diagnostic.\n\nMy primary pattern: ' + pat.code + ' - ' + pat.name + '\nScore: ' + total + '/14\n\nIf you\'re building something and it feels like it\'s starting to fracture: stopthecollapse.com/diagnostic\n\nWhich pattern do you think is most active in what we\'re building right now?');
+  const shareURL = 'https://stopthecollapse.com/diagnostic.html';
+  const shareTextRaw = 'Try the Stopping the Collapse diagnostic: ' + shareURL;
+  const tweetURL = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareTextRaw);
+  const fbURL = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareURL);
+  const igText = encodeURIComponent(shareTextRaw);
 
   document.getElementById('resultsContent').innerHTML = `
     <!-- TIE BANNER: only shown when patterns are tied -->
@@ -931,10 +930,10 @@ function showResults() {
       <p class="share-quote">"This pattern is easier to name when someone else in the same project reads it too. Send this link and ask: which pattern do you think is most active in what we are building right now?"</p>
       <p style="font-family:Syne,sans-serif;font-size:11px;letter-spacing:.06em;color:var(--mist);margin-bottom:10px;line-height:1.65;">Do not keep this diagnostic to yourself if more than one person is carrying the same project. Their read may surface what you normalized.</p>
       <p style="font-family:Syne,sans-serif;font-size:11px;letter-spacing:.04em;color:rgba(200,155,60,.55);margin-bottom:14px;line-height:1.65;">Running this with your founding team? The full team scoring exercise — all three diagnostic axes, live score dashboard, chapter routing — is at <a href="https://stopthecollapse.com/report-7-patterns.html" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,155,60,.3);">stopthecollapse.com/report-7-patterns</a>. Each person scores independently, then you compare. Where the scores diverge is where the real structural problem lives.</p>
-      <div class="share-btns">
+      <p style="color:var(--silver);font-size:13px;line-height:1.6;margin-bottom:12px;">These sharing buttons send only the public diagnostic link. To keep your own results, use the private print/PDF option and choose who receives the file.</p><div class="share-btns">
         <button class="share-btn share-copy" id="copyBtn" onclick="copyLink()">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="9" height="9" rx="1"/><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2"/></svg>
-          Copy link + results
+          Copy diagnostic link
           <span class="copy-tooltip" id="copyTooltip">Copied to clipboard</span>
         </button>
         <a class="share-btn share-x" href="${tweetURL}" target="_blank" rel="noopener">
@@ -971,9 +970,7 @@ function showResults() {
 // submitEmail removed — results shown immediately, no gate
 
 function copyLink() {
-  const shareURL = window.location.href;
-  const scores_summary = Object.keys(PATTERNS).map(id => PATTERNS[id].code + ':' + (scores[id] || 0)).join(' ');
-  const textToCopy = shareURL + '\n\nMy Collapse Diagnostic results: ' + scores_summary;
+  const textToCopy = 'https://stopthecollapse.com/diagnostic.html';
 
   // Primary method
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1039,32 +1036,10 @@ function restartQuiz() {
 }
 
 // ═══════════════════════════════════════════
-// RESTORE FROM URL
-// ═══════════════════════════════════════════
-
-(function restoreFromURL() {
-  const params = new URLSearchParams(window.location.search);
-  const primaryId = params.get('primary');
-  if (!primaryId || !PATTERNS[primaryId]) return;
-
-  let allPresent = true;
-  Object.keys(PATTERNS).forEach(id => {
-    const val = parseInt(params.get(id));
-    if (isNaN(val)) { allPresent = false; return; }
-    scores[id] = val;
-  });
-
-  if (allPresent) {
-    // Rebuild door score
-    doorScore = {a:0, b:0};
-    Object.keys(PATTERNS).forEach(id => {
-      const s = scores[id];
-      if (s && s > 0) doorScore[PATTERNS[id].door] = (doorScore[PATTERNS[id].door] || 0) + s;
-    });
-    updateProgress();
-    showResults();
-  }
-})();
+// Clear obsolete score-bearing URLs; never restore or share private scores.
+if (new URLSearchParams(location.search).has('primary')) {
+  window.history.replaceState({}, '', window.location.pathname);
+}
 </script>
 </body>
 </html>
